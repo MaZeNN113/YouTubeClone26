@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import './WatchPage.css';
 import VideoChannelInfo from './components/VideoChannelInfo/VideoChannelInfo.jsx';
@@ -9,10 +10,12 @@ function WatchPage() {
   const currentVideo = videos.find((video) => id === video.id);
   const restVideos = videos.filter((video) => id !== video.id);
 
+  useEffect(() => {
+    document.title = currentVideo?.title ?? 'YouTube';
+  }, [currentVideo?.title]);
+
   return (
     <>
-      <title> {currentVideo.title} </title>
-
       <div className='watch-page'>
         <div className='video-watch'>
           <div className='video-watch-container'>
