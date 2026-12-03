@@ -414,10 +414,6 @@ header {
 }
 
 @media (max-width: 768px) {
-  body {
-    padding-top: 100px;
-  }
-
   header {
     padding-left: 0.625rem;
   }
