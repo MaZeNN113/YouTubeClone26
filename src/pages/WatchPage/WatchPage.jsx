@@ -10,24 +10,28 @@ function WatchPage() {
   const restVideos = videos.filter((video) => id !== video.id);
 
   return (
-    <div className='watch-page'>
-      <div className='video-watch'>
-        <div className='video-watch-container'>
-          <iframe
-            className='youtube-video'
-            title='NLM embedded YouTube video player example'
-            src={`https://www.youtube.com/embed/${id}`}
-            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-            allowFullScreen></iframe>
+    <>
+      <title> {currentVideo.title} </title>
+
+      <div className='watch-page'>
+        <div className='video-watch'>
+          <div className='video-watch-container'>
+            <iframe
+              className='youtube-video'
+              title='NLM embedded YouTube video player example'
+              src={`https://www.youtube.com/embed/${id}`}
+              allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+              allowFullScreen></iframe>
+          </div>
+
+          <VideoChannelInfo currentVideo={currentVideo} />
         </div>
 
-        <VideoChannelInfo currentVideo={currentVideo} />
+        <div className='videos-recommendations'>
+          <VideoSuggestColumn restVideos={restVideos} />
+        </div>
       </div>
-
-      <div className='videos-recommendations'>
-        <VideoSuggestColumn restVideos={restVideos} />
-      </div>
-    </div>
+    </>
   );
 }
 
