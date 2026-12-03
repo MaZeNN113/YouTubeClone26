@@ -103,7 +103,7 @@ function App() {
               />
             }
           />
-          <Route path='/watch' element={<WatchPage />} />
+          <Route path='/watch/:id' element={<WatchPage />} />
           <Route
             path='*'
             element={

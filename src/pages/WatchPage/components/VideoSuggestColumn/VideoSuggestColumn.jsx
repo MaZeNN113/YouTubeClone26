@@ -1,12 +1,11 @@
 import './VideoSuggestColumn.css';
 import VideoSuggestCard from './VideoSuggestCard.jsx';
-import { videos } from '../../../../data/videos.js';
 
-function VideoSuggestColumn() {
+function VideoSuggestColumn({restVideos}) {
   return (
     <>
       <div className='videos-column'>
-        {videos.map((video) => {
+        {restVideos.map((video) => {
           return <VideoSuggestCard key={video.id} video={video} />;
         })}
       </div>

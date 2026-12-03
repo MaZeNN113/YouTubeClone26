@@ -1,24 +1,22 @@
 import './VideoChannelInfo.css';
 
-const VideoChannelInfo = () => {
+const VideoChannelInfo = ({ currentVideo }) => {
   return (
     <div className='video-watch-info-container'>
-      <div className='video-watch-title'>
-        NLM embedded YouTube video player example
-      </div>
+      <div className='video-watch-title'>{currentVideo.title}</div>
 
       <div className='video-watch-info'>
         <div className='video-watch-channel-container'>
           <div className='video-watch-channel-picture-contaiener'>
             <img
               className='video-channel-pic'
-              src='https://yt3.ggpht.com/ytc/AIdro_mSiwew8o7GgIzEYcmh-3xMjQBqAJgjK9hDD9BomBUCAkQ=s88-c-k-c0x00ffffff-no-rj'
-              alt='NLM embedded YouTube video player example'
+              src={currentVideo.channelImage}
+              alt={currentVideo.title}
             />
           </div>
 
           <div className='video-watch-channel-info'>
-            <div className='video-channel-name'>TGG</div>
+            <div className='video-channel-name'>{currentVideo.channelName}</div>
             <div className='video-watch-channel-subscribers'>
               2.38m subscribers
             </div>
