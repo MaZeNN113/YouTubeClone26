@@ -28,6 +28,10 @@
 
 .video-watch-channel-info {
   margin-right: 0.5rem;
+
+  @media (max-width: 768px) {
+    margin-right: 0.2rem;
+  }
 }
 
 /* Channel Picture */
@@ -44,6 +48,10 @@
   font-size: 0.8rem;
   font-weight: bold;
   margin-bottom: 5px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 }
 
 /* Channel Subscribers */
