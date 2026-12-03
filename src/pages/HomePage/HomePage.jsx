@@ -1,29 +1,14 @@
 import './HomePage.css';
 import TopicRecommendations from './components/TopicRecommendations/TopicRecommendations.jsx';
 import VideoGrid from './components/VideoGrid/VideoGrid.jsx';
-import Header from './components/Header/Header.jsx';
 import Sidebar from './components/Sidebar/Sidebar.jsx';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { TopicContext } from '../../context/TopicContext';
 import { videos } from '../../data/videos.js';
 
 function HomePage() {
-  const [, /* searchQuery */ setSearchQuery] = useState('');
-  const [draftQuery, setDraftQuery] = useState('');
   const [filteredVideos, setFilteredVideos] = useState([...videos]);
   const [selectedTopic, setSelectedTopic] = useState('All');
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'dark';
-  });
-
-  function toggleTheme() {
-    setTheme((prevTheme) =>  prevTheme === 'dark' ? 'light' : 'dark');
-  }
-
-  useEffect(() => {
-    localStorage.setItem('theme', theme)
-    document.documentElement.setAttribute('theme', theme);
-  }, [theme]);
 
   // Adding states to track scroll behaviour
   const [userScrollDown, setUserScrollDown] = useState(false);
@@ -57,34 +42,7 @@ function HomePage() {
     ],
   );
 
-  function handleInput(event) {
-    setDraftQuery(event.target.value);
-  }
-
-  function searchVideos() {
-    // give the searchQuery setter function the draftQuery,
-    // so it can have the last value after typing
-    setSearchQuery(draftQuery);
-
-    // Create the newSearch to take the draftQuery directly
-    // rather than the searchQuery variable, to prevent misleading
-    // and to make the videos load directly with the correct value
-    const newSearch = draftQuery.trim().toLowerCase().split(' ');
-
-    setFilteredVideos(
-      videos.filter((video) => {
-        const searchableContent = (
-          video.title +
-          '' +
-          video.channelName +
-          '' +
-          video.keywords.join(' ')
-        ).toLowerCase();
-
-        return newSearch.every((word) => searchableContent.includes(word));
-      }),
-    );
-  }
+  
 
   function handleTopic(event) {
     // Assign the clickedTopic to get the topic immediately
@@ -118,13 +76,6 @@ function HomePage() {
   return (
     <>
       <title>YouTube</title>
-      <Header
-        searchVideos={searchVideos}
-        handleInput={handleInput}
-        userScrollDown={userScrollDown}
-        theme={theme}
-        toggleTheme={toggleTheme}
-      />
       <TopicContext.Provider value={{ selectedTopic, handleTopic }}>
         <TopicRecommendations userScrollDown={userScrollDown} />
       </TopicContext.Provider>

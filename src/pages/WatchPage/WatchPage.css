@@ -2,7 +2,7 @@
   display: flex;
   gap: 1rem;
   row-gap: 3.125rem;
-  /* padding: 1.5rem; */
+  padding-top: 90px;
   margin: 0 auto;
   background-color: var(--bg-primary);
 
