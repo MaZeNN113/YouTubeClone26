@@ -1,5 +1,4 @@
 import './VideoChannelInfo.css';
-import { assetPath } from '../../../../utils/assetPath';
 
 const VideoChannelInfo = ({ currentVideo }) => {
   return (
@@ -11,7 +10,7 @@ const VideoChannelInfo = ({ currentVideo }) => {
           <div className='video-watch-channel-picture-contaiener'>
             <img
               className='video-channel-pic'
-              src={assetPath(currentVideo.channelImage)}
+              src={currentVideo.channelImage}
               alt={currentVideo.channelName}
             />
           </div>

@@ -1,6 +1,5 @@
 import './VideoSuggestColumn.css';
 import { formatViews, calculateDate } from '../../../../data/videos';
-import { assetPath } from '../../../../utils/assetPath';
 import { Link } from 'react-router';
 
 function VideoSuggestCard({ video }) {
@@ -17,7 +16,7 @@ function VideoSuggestCard({ video }) {
               decoding='async'
               draggable={false}
               alt={video.title}
-              src={assetPath(video.thumbnail)}
+              src={video.thumbnail}
             />
             <div className='video-time'>{video.videoTime}</div>
           </div>
@@ -29,7 +28,7 @@ function VideoSuggestCard({ video }) {
                 height={48}
                 draggable={false}
                 className='video-channel-pic'
-                src={assetPath(video.channelImage)}
+                src={video.channelImage}
                 alt={`${video.channelName} channel`}
               />
             </a>

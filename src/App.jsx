@@ -1,4 +1,4 @@
-import { HashRouter as Router, Routes, Route } from 'react-router';
+import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import HomePage from './pages/HomePage/HomePage';
 import WatchPage from './pages/WatchPage/WatchPage';
 import Header from './pages/HomePage/components/Header/Header';

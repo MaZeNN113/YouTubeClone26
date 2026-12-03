@@ -1,6 +1,5 @@
 import './VideoGrid.css';
 import { formatViews, calculateDate } from '../../../../data/videos';
-import { assetPath } from '../../../../utils/assetPath';
 import { Link } from 'react-router';
 
 function VideoCard({ video }) {
@@ -17,7 +16,7 @@ function VideoCard({ video }) {
               decoding='async'
               draggable={false}
               alt={video.title}
-              src={assetPath(video.thumbnail)}
+              src={video.thumbnail}
             />
             <div className='video-time'>{video.videoTime}</div>
           </div>
@@ -29,7 +28,7 @@ function VideoCard({ video }) {
                 height={48}
                 draggable={false}
                 className='channel-pic'
-                src={assetPath(video.channelImage)}
+                src={video.channelImage}
                 alt={`${video.channelName} channel`}
               />
             </a>
