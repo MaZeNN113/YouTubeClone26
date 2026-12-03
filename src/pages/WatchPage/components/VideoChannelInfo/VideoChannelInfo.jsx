@@ -11,7 +11,7 @@ const VideoChannelInfo = () => {
         <div className='video-watch-channel-container'>
           <div className='video-watch-channel-picture-contaiener'>
             <img
-              className='channel-pic'
+              className='video-channel-pic'
               src='https://yt3.ggpht.com/ytc/AIdro_mSiwew8o7GgIzEYcmh-3xMjQBqAJgjK9hDD9BomBUCAkQ=s88-c-k-c0x00ffffff-no-rj'
               alt='NLM embedded YouTube video player example'
             />

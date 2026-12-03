@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 function App() {
   const [filteredVideos, setFilteredVideos] = useState([...videos]);
-  const [/* searchQuery */ setSearchQuery] = useState('');
+  const [, /* searchQuery */ setSearchQuery] = useState('');
   const [draftQuery, setDraftQuery] = useState('');
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';

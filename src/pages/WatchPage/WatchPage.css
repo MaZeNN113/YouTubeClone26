@@ -3,7 +3,8 @@
   gap: 1rem;
   row-gap: 3.125rem;
   padding-top: 90px;
-  margin: 0 auto;
+  padding-left: 10px;
+  margin: 0;
   background-color: var(--bg-primary);
 
   @media (max-width: 768px) {
@@ -14,7 +15,7 @@
 
 .videos-recommendations {
   flex: 1 1 0;
-  margin-left: 1rem;
+  /* margin-left: 1rem; */
 
   @media (max-width: 768px) {
     width: 100%;
