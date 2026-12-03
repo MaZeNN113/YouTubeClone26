@@ -1,7 +1,7 @@
 import './VideoSuggestColumn.css';
 import VideoSuggestCard from './VideoSuggestCard.jsx';
 
-function VideoSuggestColumn({restVideos}) {
+function VideoSuggestColumn({ restVideos }) {
   return (
     <>
       <div className='videos-column'>
