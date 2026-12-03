@@ -11,7 +11,7 @@ const VideoChannelInfo = ({ currentVideo }) => {
             <img
               className='video-channel-pic'
               src={currentVideo.channelImage}
-              alt={currentVideo.title}
+              alt={currentVideo.channelName}
             />
           </div>
 
