@@ -6,6 +6,7 @@ main {
   row-gap: 3.125rem;
   padding: 1.5rem;
   padding-left: 90px;
+  padding-top: 130px;
   /* max-width: 100rem; */
   margin: 0 auto;
 }

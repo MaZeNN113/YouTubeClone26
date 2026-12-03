@@ -6,6 +6,7 @@ import { videos } from './data/videos';
 import { useEffect, useState } from 'react';
 
 function App() {
+  const [filteredVideos, setFilteredVideos] = useState([...videos]);
   const [/* searchQuery */ setSearchQuery] = useState('');
   const [draftQuery, setDraftQuery] = useState('');
   const [theme, setTheme] = useState(() => {
@@ -93,7 +94,15 @@ function App() {
           toggleTheme={toggleTheme}
         />
         <Routes>
-          <Route path='/' element={<HomePage />} />
+          <Route
+            path='/'
+            element={
+              <HomePage
+                filteredVideos={filteredVideos}
+                setFilteredVideos={setFilteredVideos}
+              />
+            }
+          />
           <Route path='/watch' element={<WatchPage />} />
           <Route
             path='*'

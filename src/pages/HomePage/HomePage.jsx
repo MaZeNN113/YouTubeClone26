@@ -6,8 +6,7 @@ import { useEffect, useState } from 'react';
 import { TopicContext } from '../../context/TopicContext';
 import { videos } from '../../data/videos.js';
 
-function HomePage() {
-  const [filteredVideos, setFilteredVideos] = useState([...videos]);
+function HomePage({filteredVideos, setFilteredVideos}) {
   const [selectedTopic, setSelectedTopic] = useState('All');
 
   // Adding states to track scroll behaviour
@@ -41,9 +40,7 @@ function HomePage() {
       /* it's empty (the Effect Runs only once when the component mounts.) */
     ],
   );
-
   
-
   function handleTopic(event) {
     // Assign the clickedTopic to get the topic immediately
     const clickedTopic = event.currentTarget.innerText;
